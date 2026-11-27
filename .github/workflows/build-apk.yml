@@ -1,0 +1,45 @@
+name: Build Ahmed Mobile APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build Capacitor Android APK
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Ahmed Mobile" "com.ahmedmobile.app" --web-dir www
+          npx cap add android
+          if [ -f assets/logo.png ]; then
+            npm install -D @capacitor/assets
+            npx @capacitor/assets generate --android --iconBackgroundColor '#101b2d' --splashBackgroundColor '#101b2d'
+          fi
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahmed-mobile-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
