@@ -29,9 +29,12 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Ahmed Mobile" "com.ahmedmobile.app" --web-dir www
           npx cap add android
-          if [ -f assets/logo.png ]; then
-            npm install -D @capacitor/assets
-            npx @capacitor/assets generate --android --iconBackgroundColor '#101b2d' --splashBackgroundColor '#101b2d'
+          LOGO_FILE=$(find . -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) ! -path "./.git/*" ! -path "./.github/*" ! -path "./www/*" ! -path "./node_modules/*" ! -path "./android/*" | head -n 1)
+          if [ -n "$LOGO_FILE" ]; then
+            mkdir -p assets
+            npm install -D @capacitor/assets sharp
+            node -e "const s=require('sharp'); s('$LOGO_FILE').resize(860,860,{fit:'contain',background:'#ffffff'}).extend({top:82,bottom:82,left:82,right:82,background:'#ffffff'}).png().toFile('assets/logo.png');"
+            npx @capacitor/assets generate --android --iconBackgroundColor '#ffffff' --splashBackgroundColor '#101b2d'
           fi
           npx cap sync android
           cd android
