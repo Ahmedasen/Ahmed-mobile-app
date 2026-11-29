@@ -25,6 +25,11 @@ button{cursor:pointer}
 .admin-sec-btn{background:#101b2d;color:#fff}
 .admin-lock-btn{background:#fee2e2;color:#991b1b}
 
+/* 🚀 IN-APP UPDATE BANNER */
+.update-banner{display:none;background:linear-gradient(90deg,#16865b,#10b981);color:#fff;padding:10px 14px;font-size:12px;font-weight:700;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;margin-bottom:14px}
+.update-banner.show{display:flex}
+.update-banner a{background:#fff;color:#065f46;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+
 /* TOP STATUS BAR */
 .topline{background:#0b1423;color:#dbe5f7;text-align:center;padding:8px 10px;font-size:11px;width:100%;line-height:1.4}
 .topline b{color:var(--gold)}
@@ -73,6 +78,7 @@ main{max-width:1440px;margin:auto;padding:16px clamp(8px, 2.5vw, 24px) 60px;widt
 .primary,.secondary{border:0;border-radius:9px;padding:10px 15px;font-weight:800;font-size:12px}
 .primary{background:var(--gold);color:#182235}
 .secondary{background:#ffffff17;color:white;border:1px solid #ffffff48}
+.dl-app-hero{background:#10b981;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px;border-radius:9px;padding:10px 15px;font-weight:800;font-size:12px}
 .hero-art{min-height:190px;display:grid;place-items:center;position:relative}
 .orb{width:min(230px,75%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#8daeff,#2459e0 55%,#142749 75%);display:grid;place-items:center;box-shadow:0 20px 50px #07132b77}
 .phone{width:105px;height:185px;border:4px solid #dce4f2;border-radius:20px;background:linear-gradient(145deg,#111b32,#334e8d 60%,#0c1322);box-shadow:12px 14px 30px #08132988;position:relative;display:grid;place-items:center;color:#f5cf6a;font-size:32px;overflow:hidden;padding:0}
@@ -194,7 +200,8 @@ body.admin-unlocked .admin-card-actions{display:flex}
 .appstat-pill .ico{font-size:22px}
 .appstat-pill b{display:block;font-size:15px;color:var(--navy)}
 .appstat-pill span{font-size:11px;color:var(--muted)}
-.rate-app-btn{border:0;background:var(--blue);color:#fff;padding:10px 16px;border-radius:9px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.appstats-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rate-app-btn{border:0;background:var(--blue);color:#fff;padding:10px 16px;border-radius:9px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .star-picker{display:flex;gap:8px;justify-content:center;margin:10px 0}
 .star-picker button{border:0;background:none;font-size:32px;color:#cbd5e1;padding:2px 4px;transition:transform .1s}
 .star-picker button.lit{color:#f59e0b;transform:scale(1.1)}
@@ -316,6 +323,11 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
 </header>
 
 <main id="home">
+<div class="update-banner" id="appUpdateBanner">
+  <span id="appUpdateText">🚀 አዲስ የAhmed Mobile አፕ Update ወጥቷል!</span>
+  <a id="appUpdateBtn" href="#" target="_blank" rel="noopener noreferrer">📲 አሁን አዘምን (Update Now)</a>
+</div>
+
 <section class="hero">
   <div>
     <span class="eyebrow">AUTOMATIC GSM RENTAL &amp; REPAIR ACADEMY</span>
@@ -325,6 +337,7 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
       <button class="primary" onclick="filterByCat('Video Courses')">Video Courses ↗</button>
       <button class="secondary" onclick="filterByCat('Repair Books')">Repair Books</button>
       <button class="secondary" onclick="openAffiliateModal()">💼 በቴሌግራም ኮሚሽን አግኝ</button>
+      <a id="heroDownloadAppBtn" href="https://github.com/Ahmedasen/Ahmed-mobile-app/releases/latest/download/Ahmed-Mobile.apk" target="_blank" rel="noopener noreferrer" class="dl-app-hero">📲 አፑን አውርድ (APK)</a>
     </div>
     <div class="social-row" id="heroSocialRow"></div>
   </div>
@@ -396,7 +409,10 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
       </div>
     </div>
   </div>
-  <button type="button" class="rate-app-btn" onclick="openRateAppModal()">⭐ ለአፑ ደረጃ ይስጡ (Rate App)</button>
+  <div class="appstats-actions">
+    <a id="bandDownloadAppBtn" href="https://github.com/Ahmedasen/Ahmed-mobile-app/releases/latest/download/Ahmed-Mobile.apk" target="_blank" rel="noopener noreferrer" class="rate-app-btn" style="background:#16865b;">📲 አፑን አውርድ (APK)</a>
+    <button type="button" class="rate-app-btn" onclick="openRateAppModal()">⭐ ለአፑ ደረጃ ይስጡ (Rate App)</button>
+  </div>
 </section>
 </main>
 
@@ -651,6 +667,18 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
         </div>
       </div>
 
+      <h4 style="margin:12px 0 6px;color:var(--navy);">📲 የAndroid አፕ (APK) እና Update ቅንብር</h4>
+      <div style="display:grid;grid-template-columns:1.5fr .7fr;gap:10px;">
+        <div class="field-group">
+          <label>📲 የAPK ማውረጃ ሊንክ (APK Download URL)</label>
+          <input type="text" id="setApkUrl" placeholder="https://github.com/Ahmedasen/Ahmed-mobile-app/releases/latest/download/Ahmed-Mobile.apk">
+        </div>
+        <div class="field-group">
+          <label>🔢 የአፕ Version (ለUpdate ጠያቂ)</label>
+          <input type="number" id="setApkVersion" min="1" value="1">
+        </div>
+      </div>
+
       <h4 style="margin:12px 0 6px;color:var(--navy);">🌐 የሶሻል ሚዲያ እና የቻናል ሊንኮች</h4>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="field-group"><label>✈ Telegram</label><input type="text" id="setTelegram"></div>
@@ -817,6 +845,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_oRV-pRJG-b51OyNdNdj2Yg_fFRjmT5t';
 
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+const DEFAULT_APK_URL = 'https://github.com/Ahmedasen/Ahmed-mobile-app/releases/latest/download/Ahmed-Mobile.apk';
 const DEFAULT_SETTINGS = {
   phone: '0920885982',
   telebirrPhone: '0920885982',
@@ -826,6 +855,8 @@ const DEFAULT_SETTINGS = {
   contactEmail: 'info@ahmedmobile.com',
   logoUrl: '',
   heroPhoneUrl: '',
+  apkUrl: DEFAULT_APK_URL,
+  latestAppVersion: 1,
   telegramUrl: 'https://t.me/AhmedMobileAccessory',
   facebookUrl: 'https://www.facebook.com/ahmedmobile1e',
   tiktokUrl: 'https://www.tiktok.com/@ahmedmobile_accessory',
@@ -850,6 +881,21 @@ let adminUnlocked = false;
 let appDownloads = 0;
 let appReviews = [];
 let selectedAppStar = 5;
+
+(function detectAppContext(){
+  const params = new URLSearchParams(window.location.search);
+  if(params.get('inapp') === '1') localStorage.setItem('ahmed_in_app', '1');
+  if(params.get('apkv')) localStorage.setItem('ahmed_apk_ver', String(Number(params.get('apkv')) || 1));
+})();
+
+function isRunningInApp(){
+  return (
+    location.hostname === 'localhost' ||
+    location.protocol === 'capacitor:' ||
+    !!window.Capacitor ||
+    localStorage.getItem('ahmed_in_app') === '1'
+  );
+}
 
 const $ = id => document.getElementById(id);
 function money(n){ return Number(n || 0).toLocaleString('en-US') + ' ETB'; }
@@ -967,6 +1013,8 @@ async function loadAllFromSupabase(){
       contactEmail: setRow.contact_email || DEFAULT_SETTINGS.contactEmail,
       logoUrl: setRow.logo_url || '',
       heroPhoneUrl: setRow.hero_phone_url !== undefined ? (setRow.hero_phone_url || '') : (localExtra.heroPhoneUrl || ''),
+      apkUrl: setRow.apk_url || localExtra.apkUrl || DEFAULT_APK_URL,
+      latestAppVersion: Number(setRow.latest_app_version || localExtra.latestAppVersion || 1),
       telegramUrl: setRow.telegram_url || '',
       facebookUrl: setRow.facebook_url || '',
       tiktokUrl: setRow.tiktok_url || '',
@@ -1010,11 +1058,11 @@ function setAdminState(unlocked){
   $('adminTriggerBtn').textContent = unlocked ? '⚙️ Admin ON' : '🔐 Admin';
 }
 
-/* 📱 APP DOWNLOADS & RATING */
+/* 📱 APP DOWNLOADS, UPDATE CHECK & RATING */
 async function loadAppStatsAndReviews(){
   if(!sb) return;
   try {
-    const isApk = (location.hostname === 'localhost' || location.protocol === 'capacitor:' || !!window.Capacitor);
+    const isApk = isRunningInApp();
     if(isApk && !localStorage.getItem('ahmed_app_counted')){
       const { data: newCnt, error: incErr } = await sb.rpc('increment_app_download');
       if(!incErr){
@@ -1200,6 +1248,31 @@ function renderContactAndSocials(){
     heroPhoneEl.innerHTML = '✦';
   }
 
+  const apkLink = sanitizeUrl(settings.apkUrl || DEFAULT_APK_URL) || DEFAULT_APK_URL;
+  const inApp = isRunningInApp();
+  const heroDlBtn = $('heroDownloadAppBtn');
+  const bandDlBtn = $('bandDownloadAppBtn');
+  if(heroDlBtn){
+    heroDlBtn.href = apkLink;
+    heroDlBtn.style.display = inApp ? 'none' : 'inline-flex';
+  }
+  if(bandDlBtn){
+    bandDlBtn.href = apkLink;
+    bandDlBtn.style.display = inApp ? 'none' : 'inline-flex';
+  }
+
+  const installedVer = Number(localStorage.getItem('ahmed_apk_ver') || 0);
+  const updateBanner = $('appUpdateBanner');
+  if(updateBanner){
+    if(inApp && installedVer > 0 && Number(settings.latestAppVersion || 1) > installedVer && apkLink){
+      $('appUpdateText').textContent = `🚀 አዲስ የAhmed Mobile አፕ Update (v${settings.latestAppVersion}) ወጥቷል!`;
+      $('appUpdateBtn').href = apkLink;
+      updateBanner.classList.add('show');
+    } else {
+      updateBanner.classList.remove('show');
+    }
+  }
+
   const allCallingPhones = [settings.phone, ...(settings.extraPhones || [])].filter(Boolean);
   const mainTelebirr = settings.telebirrPhone || settings.phone;
   const allTelebirrs = [
@@ -1378,6 +1451,8 @@ function openSettingsModal(){
   $('setHeroPhoneUrl').value = settings.heroPhoneUrl || '';
   $('setHeroPhoneFile').value = '';
   $('heroPhoneUploadStatus').textContent = '';
+  $('setApkUrl').value = settings.apkUrl || DEFAULT_APK_URL;
+  $('setApkVersion').value = settings.latestAppVersion || 1;
   $('setTelegram').value = settings.telegramUrl || '';
   $('setFacebook').value = settings.facebookUrl || '';
   $('setTiktok').value = settings.tiktokUrl || '';
@@ -1419,10 +1494,14 @@ async function saveSiteSettings(e){
 
   const telebirrPhone = $('setTelebirrPhone').value.trim() || $('setPhone').value.trim();
   const heroPhoneUrl = $('setHeroPhoneUrl').value.trim();
+  const apkUrl = $('setApkUrl').value.trim() || DEFAULT_APK_URL;
+  const latestAppVersion = Number($('setApkVersion').value) || 1;
 
   localStorage.setItem('ahmed_extra_settings', JSON.stringify({
     telebirrPhone,
     heroPhoneUrl,
+    apkUrl,
+    latestAppVersion,
     extraPhones,
     extraTelebirrs,
     extraSocials
@@ -1437,6 +1516,8 @@ async function saveSiteSettings(e){
     contact_email: $('setEmail').value.trim(),
     logo_url: $('setLogoUrl').value.trim(),
     hero_phone_url: heroPhoneUrl,
+    apk_url: apkUrl,
+    latest_app_version: latestAppVersion,
     telegram_url: $('setTelegram').value.trim(),
     facebook_url: $('setFacebook').value.trim(),
     tiktok_url: $('setTiktok').value.trim(),
@@ -1450,7 +1531,7 @@ async function saveSiteSettings(e){
   };
 
   let error = null;
-  const optionalCols = ['contact_email', 'telebirr_phone', 'hero_phone_url', 'extra_phones', 'extra_telebirrs', 'extra_socials'];
+  const optionalCols = ['contact_email', 'telebirr_phone', 'hero_phone_url', 'apk_url', 'latest_app_version', 'extra_phones', 'extra_telebirrs', 'extra_socials'];
   let missingColsWarn = false;
 
   for(let attempt = 0; attempt <= optionalCols.length; attempt++){
