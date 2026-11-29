@@ -187,6 +187,19 @@ body.admin-unlocked .admin-card-actions{display:flex}
 .sellerband button,.sellerband a{border:0;background:var(--navy);color:white;padding:10px 16px;border-radius:9px;font-weight:800;white-space:nowrap;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .sellerband a.tg-comm-btn{background:#229ED9}
 
+/* 📱 APP DOWNLOADS & RATING BAND */
+.appstats-band{margin-top:16px;border-radius:16px;padding:18px 22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.appstats-metrics{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.appstat-pill{display:flex;align-items:center;gap:10px;background:#f4f7fb;padding:10px 14px;border-radius:12px;border:1px solid #e2e8f0}
+.appstat-pill .ico{font-size:22px}
+.appstat-pill b{display:block;font-size:15px;color:var(--navy)}
+.appstat-pill span{font-size:11px;color:var(--muted)}
+.rate-app-btn{border:0;background:var(--blue);color:#fff;padding:10px 16px;border-radius:9px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.star-picker{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.star-picker button{border:0;background:none;font-size:32px;color:#cbd5e1;padding:2px 4px;transition:transform .1s}
+.star-picker button.lit{color:#f59e0b;transform:scale(1.1)}
+.review-item{border-top:1px solid var(--line);padding:8px 0;font-size:12px;text-align:left}
+
 /* FOOTER */
 footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px);margin-top:40px;width:100%}
 .footinner{max-width:1440px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -221,7 +234,7 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
   .search-center-wrap{max-width:100%;margin:0 auto}
   .hero{grid-template-columns:1fr;padding:20px 14px}
   .trust{grid-template-columns:repeat(2,1fr)}
-  .sellerband{flex-direction:column;align-items:flex-start}
+  .sellerband,.appstats-band{flex-direction:column;align-items:flex-start}
   .floating-dock{top:auto;bottom:12px;right:12px;transform:none;flex-direction:row;padding:6px 8px;gap:6px}
   footer{padding-bottom:74px}
 }
@@ -364,6 +377,27 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
     <button onclick="openAffiliateModal()">💼 የኮሚሽን ሊንክ ፍጠር →</button>
   </div>
 </section>
+
+<!-- 📱 APP DOWNLOADS & RATING -->
+<section class="appstats-band" id="appStatsBand">
+  <div class="appstats-metrics">
+    <div class="appstat-pill">
+      <span class="ico">📲</span>
+      <div>
+        <b id="appDownloadCount">0</b>
+        <span>አፑን ያወረዱ (Downloads)</span>
+      </div>
+    </div>
+    <div class="appstat-pill">
+      <span class="ico">⭐</span>
+      <div>
+        <b><span id="appRatingAvg">0.0</span> ★</b>
+        <span>የአፑ ደረጃ (<span id="appRatingCount">0</span> ግምገማ)</span>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="rate-app-btn" onclick="openRateAppModal()">⭐ ለአፑ ደረጃ ይስጡ (Rate App)</button>
+</section>
 </main>
 
 <footer>
@@ -382,6 +416,36 @@ footer{background:var(--navy);color:#dce4f3;padding:30px clamp(10px, 2.5vw, 24px
 </footer>
 
 <div class="notice" id="notice"></div>
+
+<!-- ⭐ RATE APP MODAL -->
+<div class="modal" id="rateAppModal">
+  <div class="modalbox">
+    <div class="modalhead">
+      <h2>⭐ ለAhmed Mobile አፕ ደረጃ ይስጡ</h2>
+      <button class="close" onclick="closeModal('rateAppModal')">×</button>
+    </div>
+    <form onsubmit="submitAppRating(event)" style="padding-top:10px;text-align:center;">
+      <p style="font-size:12px;color:var(--muted);margin:0;">አፑን ምን ያህል ወደዱት? ከ1 እስከ 5 ኮከብ ይምረጡ፦</p>
+      <div class="star-picker" id="appStarPicker">
+        <button type="button" onclick="setAppStar(1)">★</button>
+        <button type="button" onclick="setAppStar(2)">★</button>
+        <button type="button" onclick="setAppStar(3)">★</button>
+        <button type="button" onclick="setAppStar(4)">★</button>
+        <button type="button" onclick="setAppStar(5)">★</button>
+      </div>
+      <div class="field-group" style="text-align:left;">
+        <label>ስምዎ (አማራጭ)</label>
+        <input type="text" id="rateUserName" placeholder="ለምሳሌ፡ አበበ (ካልጻፉ 'ደንበኛ' ይባላል)">
+      </div>
+      <div class="field-group" style="text-align:left;">
+        <label>አስተያየትዎ (አማራጭ)</label>
+        <textarea id="rateComment" rows="2" placeholder="ስለ አፑ ሀሳብዎን እዚህ ይጻፉ…"></textarea>
+      </div>
+      <button type="submit" id="rateSubmitBtn" class="primary full" style="padding:11px;">⭐ ደረጃውን ላክ (Submit Rating)</button>
+    </form>
+    <div id="appReviewsList" style="margin-top:14px;max-height:210px;overflow-y:auto;"></div>
+  </div>
+</div>
 
 <!-- 🔐 ADMIN LOGIN MODAL -->
 <div class="modal" id="adminLoginModal">
@@ -783,6 +847,9 @@ let currentItem = null;
 let currentPhotoUrl = '';
 let currentVideoUrl = '';
 let adminUnlocked = false;
+let appDownloads = 0;
+let appReviews = [];
+let selectedAppStar = 5;
 
 const $ = id => document.getElementById(id);
 function money(n){ return Number(n || 0).toLocaleString('en-US') + ' ETB'; }
@@ -922,6 +989,7 @@ async function loadAllFromSupabase(){
 
   renderContactAndSocials();
   render();
+  loadAppStatsAndReviews();
 }
 
 async function fetchOrdersAndAffiliates(){
@@ -940,6 +1008,99 @@ function setAdminState(unlocked){
   document.body.classList.toggle('admin-unlocked', unlocked);
   $('adminBar').classList.toggle('unlocked', unlocked);
   $('adminTriggerBtn').textContent = unlocked ? '⚙️ Admin ON' : '🔐 Admin';
+}
+
+/* 📱 APP DOWNLOADS & RATING */
+async function loadAppStatsAndReviews(){
+  if(!sb) return;
+  try {
+    const isApk = (location.hostname === 'localhost' || location.protocol === 'capacitor:' || !!window.Capacitor);
+    if(isApk && !localStorage.getItem('ahmed_app_counted')){
+      const { data: newCnt, error: incErr } = await sb.rpc('increment_app_download');
+      if(!incErr){
+        localStorage.setItem('ahmed_app_counted', '1');
+        if(newCnt !== null && newCnt !== undefined) appDownloads = Number(newCnt);
+      }
+    }
+    const [statRes, revRes] = await Promise.all([
+      sb.from('app_stats').select('downloads').eq('id', 1).maybeSingle(),
+      sb.from('app_reviews').select('*').order('created_at', { ascending: false }).limit(30)
+    ]);
+    if(!statRes.error && statRes.data) appDownloads = Number(statRes.data.downloads || 0);
+    if(!revRes.error && Array.isArray(revRes.data)) appReviews = revRes.data;
+    renderAppStats();
+  } catch {}
+}
+
+function renderAppStats(){
+  $('appDownloadCount').textContent = Number(appDownloads || 0).toLocaleString('en-US');
+  const cnt = appReviews.length;
+  const avg = cnt ? (appReviews.reduce((s, r) => s + Number(r.rating || 0), 0) / cnt).toFixed(1) : '0.0';
+  $('appRatingAvg').textContent = avg;
+  $('appRatingCount').textContent = cnt;
+
+  const listBox = $('appReviewsList');
+  if(!listBox) return;
+  listBox.innerHTML = cnt ? appReviews.map(r => `
+    <div class="review-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <b>${escapeHtml(r.user_name || 'ደንበኛ')}</b>
+        <span style="color:#f59e0b;font-weight:800;">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5))))}</span>
+      </div>
+      ${r.comment ? `<div style="color:var(--muted);margin-top:2px;">${escapeHtml(r.comment)}</div>` : ''}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10px;color:#94a3b8;">
+        <span>${escapeHtml(String(r.created_at || '').slice(0,10))}</span>
+        ${adminUnlocked ? `<button type="button" onclick="deleteAppReview(${Number(r.id)})" style="border:0;background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:10px;">🗑️</button>` : ''}
+      </div>
+    </div>
+  `).join('') : '<p style="font-size:12px;color:var(--muted);text-align:center;">እስካሁን የተሰጠ ግምገማ የለም — የመጀመሪያው ይሁኑ!</p>';
+}
+
+function setAppStar(n){
+  selectedAppStar = n;
+  document.querySelectorAll('#appStarPicker button').forEach((btn, i) => {
+    btn.classList.toggle('lit', i < n);
+  });
+}
+
+function openRateAppModal(){
+  setAppStar(5);
+  renderAppStats();
+  $('rateAppModal').classList.add('open');
+}
+
+async function submitAppRating(e){
+  e.preventDefault();
+  if(!sb) return;
+  if(localStorage.getItem('ahmed_app_rated')){
+    toast('✅ ቀድመው ደረጃ ሰጥተዋል፣ እናመሰግናለን!');
+    return;
+  }
+  const btn = $('rateSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ በመላክ ላይ...';
+  try {
+    const user_name = $('rateUserName').value.trim() || 'ደንበኛ';
+    const comment = $('rateComment').value.trim();
+    const { error } = await sb.from('app_reviews').insert([{ user_name, rating: selectedAppStar, comment }]);
+    if(error){
+      toast('❌ ደረጃውን መላክ አልተቻለም');
+      return;
+    }
+    localStorage.setItem('ahmed_app_rated', '1');
+    e.target.reset();
+    toast('⭐ ስለሰጡን ደረጃ እናመሰግናለን!');
+    await loadAppStatsAndReviews();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⭐ ደረጃውን ላክ (Submit Rating)';
+  }
+}
+
+async function deleteAppReview(id){
+  if(!adminUnlocked || !sb) return;
+  const { error } = await sb.from('app_reviews').delete().eq('id', Number(id));
+  if(!error){ await loadAppStatsAndReviews(); toast('🗑️ አስተያየቱ ተሰርዟል'); }
 }
 
 /* 🔐 ADMIN AUTH */
@@ -964,6 +1125,7 @@ async function submitAdminLogin(e){
   }
   setAdminState(true);
   await fetchOrdersAndAffiliates();
+  renderAppStats();
   closeModal('adminLoginModal');
   toast('✅ የAdmin መቆጣጠሪያ ተከፍቷል!');
 }
@@ -973,6 +1135,7 @@ async function lockAdmin(){
   orders = [];
   affiliatesList = [];
   setAdminState(false);
+  renderAppStats();
   toast('🔒 Admin ተዘግቷል');
 }
 
